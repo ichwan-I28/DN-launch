@@ -1,0 +1,29 @@
+{
+  "name": "DNlaunch #5",
+  "symbol": "DNL",
+  "description": "DNlaunch MPL-404 test collection asset — placeholder metadata for devnet testing.",
+  "image": "https://arweave.net/rYUlM-pd0G8G9JZ3rWwEckP9hMtNLUVLtOCg8pd_ay4/5.svg",
+  "attributes": [
+    {
+      "trait_type": "Background",
+      "value": "Sand"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Triangle"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "None"
+    }
+  ],
+  "properties": {
+    "files": [
+      {
+        "uri": "https://arweave.net/rYUlM-pd0G8G9JZ3rWwEckP9hMtNLUVLtOCg8pd_ay4/5.svg",
+        "type": "image/svg+xml"
+      }
+    ],
+    "category": "image"
+  }
+}

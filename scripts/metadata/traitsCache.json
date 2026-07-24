@@ -1,0 +1,212 @@
+{
+  "0": [
+    {
+      "trait_type": "Background",
+      "value": "Mint"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Hexagon"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "Gold"
+    }
+  ],
+  "1": [
+    {
+      "trait_type": "Background",
+      "value": "Slate"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Square"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "Silver"
+    }
+  ],
+  "2": [
+    {
+      "trait_type": "Background",
+      "value": "Violet"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Hexagon"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "None"
+    }
+  ],
+  "3": [
+    {
+      "trait_type": "Background",
+      "value": "Slate"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Square"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "Gold"
+    }
+  ],
+  "4": [
+    {
+      "trait_type": "Background",
+      "value": "Mint"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Hexagon"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "Gold"
+    }
+  ],
+  "5": [
+    {
+      "trait_type": "Background",
+      "value": "Sand"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Triangle"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "None"
+    }
+  ],
+  "6": [
+    {
+      "trait_type": "Background",
+      "value": "Violet"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Triangle"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "Silver"
+    }
+  ],
+  "7": [
+    {
+      "trait_type": "Background",
+      "value": "Coral"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Square"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "None"
+    }
+  ],
+  "8": [
+    {
+      "trait_type": "Background",
+      "value": "Mint"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Square"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "Bronze"
+    }
+  ],
+  "9": [
+    {
+      "trait_type": "Background",
+      "value": "Slate"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Square"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "None"
+    }
+  ],
+  "10": [
+    {
+      "trait_type": "Background",
+      "value": "Slate"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Square"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "Gold"
+    }
+  ],
+  "11": [
+    {
+      "trait_type": "Background",
+      "value": "Sand"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Square"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "Gold"
+    }
+  ],
+  "12": [
+    {
+      "trait_type": "Background",
+      "value": "Slate"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Circle"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "Bronze"
+    }
+  ],
+  "13": [
+    {
+      "trait_type": "Background",
+      "value": "Sand"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Circle"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "Bronze"
+    }
+  ],
+  "14": [
+    {
+      "trait_type": "Background",
+      "value": "Violet"
+    },
+    {
+      "trait_type": "Shape",
+      "value": "Hexagon"
+    },
+    {
+      "trait_type": "Accent",
+      "value": "Gold"
+    }
+  ]
+}
