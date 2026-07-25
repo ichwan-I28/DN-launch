@@ -5,7 +5,7 @@ import useTokenStore from "@/store/useTokenStore";
 import useUmiStore from "@/store/useUmiStore";
 import { useEffect } from "react";
 import { Skeleton } from "./ui/skeleton";
-import TokenImage from "@/assets/images/token.jpg";
+import TokenImage from "@/assets/images/token.png";
 import { formatTokenAmount } from "@/lib/utils";
 
 const TokenBalance = () => {
@@ -34,20 +34,21 @@ const TokenBalance = () => {
   }, [umiSigner, updateTokenAccount]);
 
   return (
-    <div className="flex gap-4 items-center">
+    <div className="flex items-center gap-2 text-[12.5px] text-muted-foreground">
       <img
         src={TokenImage.src}
-        className="aspect-square w-8 h-8 rounded-full"
+        className="h-4 w-4 shrink-0 rounded-full object-cover"
         alt="token image"
       />
       {tokenAccount || tokenAccount === null ? (
-        <div className="w-full text-center">
-          {tokenAccount === null
-            ? "0"
-            : "Balance: " +  formatTokenAmount(tokenAccount)}
-        </div>
+        <span>
+          Balance:{" "}
+          <span className="font-semibold text-foreground tabular-nums">
+            {tokenAccount === null ? "0" : formatTokenAmount(tokenAccount)}
+          </span>
+        </span>
       ) : (
-        <Skeleton className="w-full min-w-[150px] h-8" />
+        <Skeleton className="h-4 w-24" />
       )}
     </div>
   );

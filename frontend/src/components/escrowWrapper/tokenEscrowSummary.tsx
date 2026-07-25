@@ -39,20 +39,29 @@ const TokenEscrowSummary = () => {
   }, [escrow]);
 
   return (
-    <Card className="flex flex-col min-h-[300px] p-8 lg:aspect-square">
-      <div className="text-xl">Token Escrow</div>
-      <div className="flex flex-1 flex-col justify-center w-full items-center gap-4">
-        {metadata?.image ? (
-          <img alt="" src={metadata.image} className="w-24 h-24 rounded-full" />
-        ) : (
-          <Skeleton className="w-24 h-24 rounded-full" />
-        )}
-        <div>Name: {metadata ? metadata.name : "n/a"}</div>
+    <Card className="flex flex-col rounded-[20px] p-[22px]">
+      <div className="mb-[18px] flex items-center gap-3">
+        <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-[12px] bg-primary/12">
+          {metadata?.image ? (
+            <img alt="" src={metadata.image} className="h-full w-full object-cover" />
+          ) : (
+            <Skeleton className="h-full w-full rounded-none" />
+          )}
+        </span>
         <div>
-          Balance:{" "}
-          {escrowTokenAccount &&
-            formatTokenAmount(escrowTokenAccount)}
+          <div className="text-[15px] font-semibold">$PNUT in escrow</div>
+          <div className="text-[12px] text-muted-foreground">Fungible reserve</div>
         </div>
+      </div>
+      {escrowTokenAccount ? (
+        <div className="text-[34px] font-bold tracking-[-0.02em] tabular-nums">
+          {formatTokenAmount(escrowTokenAccount)}
+        </div>
+      ) : (
+        <Skeleton className="h-9 w-32" />
+      )}
+      <div className="mt-1 truncate text-[12.5px] text-muted-foreground">
+        {metadata ? metadata.name : "Token metadata unavailable"}
       </div>
     </Card>
   );

@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import defaultTheme from "tailwindcss/defaultTheme";
 
 const config: Config = {
   content: [
@@ -58,6 +59,13 @@ const config: Config = {
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
   			},
+  			// dnuts.fun brand extras — wrap CSS vars so <alpha-value> works
+  			shell: 'hsl(var(--shell) / <alpha-value>)',
+  			up: 'hsl(145 63% 42%)',
+  			down: 'hsl(327 80% 55%)',
+  		},
+  		fontFamily: {
+  			sans: ['var(--font-sans)', ...defaultTheme.fontFamily.sans],
   		}
   	}
   },

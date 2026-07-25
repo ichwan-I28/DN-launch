@@ -7,6 +7,8 @@ import {
 } from "@/components/ui/dialog";
 import fetchEscrowAssets from "@/lib/fetchEscrowAssets";
 import fetchUserAssets from "@/lib/fetchUserAssets";
+import { formatTokenAmount } from "@/lib/utils";
+import useEscrowStore from "@/store/useEscrowStore";
 import {
   DasApiAsset,
   DasApiAssetList,
@@ -27,6 +29,7 @@ const NftPicker = ({
   const [isOpen, setIsOpen] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
   const [assets, setAssets] = useState<DasApiAssetList>();
+  const escrow = useEscrowStore((s) => s.escrow);
 
   const handleSelection = (asset: DasApiAsset) => {
     setIsOpen(false);
@@ -60,6 +63,8 @@ const NftPicker = ({
     }
   }, [isOpen, wallet]);
 
+  const priceLabel = escrow ? `${formatTokenAmount(escrow.amount, 9)} $PNUT` : undefined;
+
   const assetList = assets?.items
     .sort((a, b) =>
       a.content.metadata.name.localeCompare(
@@ -80,16 +85,23 @@ const NftPicker = ({
       return (
         <Card
           key={asset.id}
-          className="p-2 flex flex-col gap-4 cursor-pointer h-fit"
+          className="flex cursor-pointer flex-col gap-2 rounded-[14px] border border-transparent bg-transparent p-2 shadow-none transition-colors hover:border-primary hover:bg-primary/[0.08]"
           onClick={() => handleSelection(asset)}
         >
-          <img
-            src={image}
-            alt={asset.content.metadata.name}
-            className="rounded-lg w-full aspect-square"
-          />
-          <div className="col-span-3">
-            <p className="text-lg font-bold">{asset.content.metadata.name}</p>
+          <div className="aspect-square w-full overflow-hidden rounded-[12px] border">
+            <img
+              src={image}
+              alt={asset.content.metadata.name}
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div>
+            <p className="truncate text-[13.5px] font-semibold">
+              {asset.content.metadata.name}
+            </p>
+            {priceLabel && (
+              <p className="text-[11.5px] text-muted-foreground">{priceLabel}</p>
+            )}
           </div>
         </Card>
       );
@@ -103,21 +115,21 @@ const NftPicker = ({
       <DialogTrigger disabled={true} asChild className="cursor-pointer">
         {children}
       </DialogTrigger>
-      <DialogContent className="w-full max-w-[1000px] max-h-[560px] h-full flex flex-col">
-        <DialogHeader>
-          <DialogTitle>
+      <DialogContent className="flex h-full max-h-[82vh] w-full max-w-[600px] flex-col rounded-[22px] p-0">
+        <DialogHeader className="border-b px-[22px] pb-[14px] pt-5 text-left">
+          <DialogTitle className="text-[21px] font-bold tracking-[-0.02em]">
             Select an NFT from {wallet === "escrow" ? "escrow" : "your wallet"}
           </DialogTitle>
         </DialogHeader>
 
         {assetList && assetList.length > 0 ? (
-          <div className="grid grid-cols-4 gap-4 overflow-auto p-2">
+          <div className="grid grid-cols-2 gap-3 overflow-auto p-[18px] sm:grid-cols-3">
             {assetList}
           </div>
         ) : (
           !isSearching && (
             <div className="flex flex-1 flex-col justify-center w-full items-center">
-              <div>No assets found!</div>
+              <div className="text-muted-foreground">No assets found!</div>
             </div>
           )
         )}

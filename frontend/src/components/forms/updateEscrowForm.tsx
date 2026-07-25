@@ -61,16 +61,16 @@ const UpdateEscrowForm = ({ escrowData }: { escrowData: EscrowV1 }) => {
   return (
     <Dialog open={isOpen} onOpenChange={(e) => setIsOpen(e)}>
       <DialogTrigger asChild>
-        <Button className="w-[200px] self-end">Edit Escrow</Button>
+        <Button className="rounded-[11px] font-semibold">Update escrow</Button>
       </DialogTrigger>
-      <DialogContent className="flex flex-col gap-4">
+      <DialogContent className="flex flex-col gap-4 rounded-[20px]">
         <DialogHeader>
           <DialogTitle>Edit Escrow Settings</DialogTitle>
           <DialogDescription>
             Use this form to change the escrow settings.
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 overflow-y-auto pr-1" style={{ maxHeight: "60vh" }}>
           <div className="flex flex-col gap-4">
             <div className="grid w-full max-w-sm items-center gap-1.5">
               <Label htmlFor="name">Escrow Name</Label>

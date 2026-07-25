@@ -17,13 +17,18 @@ const ThemeSwitcher = () => {
   }
 
   return (
-    <div className="cursor-pointer bg-background text-primary-green border border-b p-3 rounded-lg h-full self-center  lg:static lg:w-auto  lg:rounded-xl lg:border">
+    <button
+      type="button"
+      onClick={() => setTheme(currentTheme === "light" ? "dark" : "light")}
+      aria-label="Toggle theme"
+      className="grid h-10 w-10 shrink-0 place-items-center rounded-[11px] border bg-card text-foreground transition-colors hover:border-primary/50"
+    >
       {currentTheme === "light" ? (
-        <MoonIcon height={24} width={24} onClick={() => setTheme("dark")} />
+        <MoonIcon height={18} width={18} />
       ) : (
-        <SunIcon height={24} width={24} onClick={() => setTheme("light")} />
+        <SunIcon height={18} width={18} />
       )}
-    </div>
+    </button>
   );
 };
 

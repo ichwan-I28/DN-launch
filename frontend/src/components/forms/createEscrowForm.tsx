@@ -62,9 +62,9 @@ const CreateEscrowForm = () => {
   return (
     <Dialog open={isOpen} onOpenChange={(e) => setIsOpen(e)}>
       <DialogTrigger asChild>
-        <Button className="w-[200px] self-end">Create Escrow</Button>
+        <Button className="rounded-[11px] font-semibold">Create Escrow</Button>
       </DialogTrigger>
-      <DialogContent className="flex flex-col gap-4">
+      <DialogContent className="flex flex-col gap-4 rounded-[20px]">
         <DialogHeader>
           <DialogTitle>Create Escrow</DialogTitle>
           <DialogDescription>
@@ -72,7 +72,7 @@ const CreateEscrowForm = () => {
             environment config.
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 overflow-y-auto pr-1" style={{ maxHeight: "60vh" }}>
           <div className="flex flex-col gap-4">
             <div className="grid w-full max-w-sm items-center gap-1.5">
               <Label htmlFor="name">Escrow Name</Label>

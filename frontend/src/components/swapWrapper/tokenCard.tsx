@@ -1,5 +1,5 @@
 "use client";
-import TokenImg from "@/assets/images/token.jpg";
+import TokenImg from "@/assets/images/token.png";
 
 import fetchAsset from "@/lib/das/fetchAsset";
 import useEscrowStore from "@/store/useEscrowStore";
@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 import { Card } from "../ui/card";
 import { Skeleton } from "../ui/skeleton";
 import { TradeState } from "./swapWrapper";
-import { set } from "@metaplex-foundation/umi/serializers";
 import { formatTokenAmount } from "@/lib/utils";
 
 interface TokenCardProps {
@@ -32,25 +31,29 @@ const TokenCard = (props: TokenCardProps) => {
   }, [escrow, tokenAsset, updateTokenAsset]);
 
   return (
-    <Card className="flex items-center w-full border border-foreground-muted rounded-xl shadow-lg p-4 gap-4">
-      {tokenAsset ? (
-        <img
-          src={TokenImg.src}
-          className="rounded-xl w-24 aspect-square"
-          alt="nft collection image"
-        />
-      ) : (
-        <Skeleton className="w-24 h-24 rounded-xl" />
-      )}
-
+    <Card className="flex w-full items-center justify-between gap-4 rounded-[18px] border bg-background p-[18px] shadow-none">
       {escrow && !loading ? (
-        <div className="flex flex-col">
-          {formatTokenAmount(escrow.amount, 9)}{" "}
-          {tokenAsset?.content?.metadata?.name}
+        <div className="min-w-0 truncate text-[34px] font-semibold tracking-[-0.02em] tabular-nums">
+          {formatTokenAmount(escrow.amount, 9)}
         </div>
       ) : (
-        <Skeleton className=" w-[250px] h-8" />
+        <Skeleton className="h-9 w-32" />
       )}
+
+      <div className="flex shrink-0 items-center gap-[9px] rounded-full border bg-background py-1.5 pl-1.5 pr-3.5">
+        {tokenAsset ? (
+          <img
+            src={TokenImg.src}
+            className="h-[30px] w-[30px] rounded-full object-cover"
+            alt="token"
+          />
+        ) : (
+          <Skeleton className="h-[30px] w-[30px] rounded-full" />
+        )}
+        <span className="text-[15px] font-semibold">
+          {tokenAsset?.content?.metadata?.name ?? "$PNUT"}
+        </span>
+      </div>
     </Card>
   );
 };

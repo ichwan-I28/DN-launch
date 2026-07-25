@@ -1,7 +1,7 @@
 import { DasApiAsset } from "@metaplex-foundation/digital-asset-standard-api";
 import NftPicker from "../nftPicker";
 import { Card } from "../ui/card";
-import CollectionImg from "@/assets/images/collectionImage.jpg";
+import CollectionImg from "@/assets/images/collectionImage.png";
 import useEscrowStore from "@/store/useEscrowStore";
 import { TradeState } from "./swapWrapper";
 import { NO_REROLL_PATH, REROLL_PATH } from "@/lib/constants";
@@ -15,9 +15,17 @@ interface NftCardProps {
 const NftCard = (props: NftCardProps) => {
   const { escrow } = useEscrowStore();
 
+  const isRandomReceive =
+    props.tradeState === TradeState.tokens && escrow?.path === REROLL_PATH;
+  const isPickable =
+    props.tradeState === TradeState.nft ||
+    (props.tradeState === TradeState.tokens && escrow?.path === NO_REROLL_PATH);
+  const helperText =
+    props.tradeState === TradeState.nft ? "Change asset" : "Pick from shell";
+
   const card = (
-    <Card className="flex flex-col items-start w-full border border-foreground-muted rounded-xl shadow-lg p-4 gap-4">
-      <div className="flex flex-row gap-4 items-center">
+    <Card className="flex w-full items-center gap-[13px] rounded-[18px] border bg-background p-[18px] shadow-none">
+      <div className="h-14 w-14 shrink-0 overflow-hidden rounded-[14px] border">
         <img
           src={
             props.selectedAsset?.content?.links
@@ -28,28 +36,33 @@ const NftCard = (props: NftCardProps) => {
                 ).image
               : CollectionImg.src
           }
-          className="rounded-xl w-24 aspect-square"
+          className="h-full w-full object-cover"
           alt="nft collection image"
         />
-        <div>
-          <div className="text-lg">
-            {props.tradeState === TradeState.tokens && escrow?.path === REROLL_PATH ? (
-              "Receive Random NFT"
-            ) : props.selectedAsset ? (
-              props.selectedAsset.content?.metadata?.name
-            ) : (
-              <span className="text-muted-foreground">Select an NFT</span>
-            )}
-          </div>
+      </div>
+      <div className="min-w-0">
+        <div className="truncate text-[17px] font-semibold tracking-[-0.01em]">
+          {isRandomReceive ? (
+            "Receive Random NFT"
+          ) : props.selectedAsset ? (
+            props.selectedAsset.content?.metadata?.name
+          ) : (
+            <span className="text-muted-foreground">Select an NFT</span>
+          )}
         </div>
+        {isPickable && (
+          <div className="mt-0.5 flex items-center gap-1 text-[12.5px] font-medium text-primary">
+            {helperText}
+            <span aria-hidden="true">→</span>
+          </div>
+        )}
       </div>
     </Card>
   );
 
   return (
     <>
-      {props.tradeState === TradeState.nft ||
-      (props.tradeState === TradeState.tokens && escrow?.path === NO_REROLL_PATH) ? (
+      {isPickable ? (
         <NftPicker
           wallet={props.tradeState === TradeState.nft ? "user" : "escrow"}
           setSelectedAsset={(selectedNft) => {
